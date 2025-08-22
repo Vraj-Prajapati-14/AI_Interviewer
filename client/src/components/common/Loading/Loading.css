@@ -1,0 +1,102 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.loading--fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 9999;
+}
+
+.loading__spinner {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.loading__circle {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  animation: loading-bounce 1.4s ease-in-out infinite both;
+}
+
+.loading--small .loading__circle {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.loading--medium .loading__circle {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.loading--large .loading__circle {
+  width: 1rem;
+  height: 1rem;
+}
+
+.loading--blue .loading__circle {
+  background-color: #3b82f6;
+}
+
+.loading--green .loading__circle {
+  background-color: #10b981;
+}
+
+.loading--red .loading__circle {
+  background-color: #ef4444;
+}
+
+.loading--gray .loading__circle {
+  background-color: #6b7280;
+}
+
+.loading__circle:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading__circle:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.loading__circle:nth-child(3) {
+  animation-delay: 0s;
+}
+
+.loading__circle:nth-child(4) {
+  animation-delay: 0.16s;
+}
+
+.loading__text {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+@keyframes loading-bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .loading--fullscreen {
+    background: rgba(17, 24, 39, 0.9);
+  }
+  
+  .loading__text {
+    color: #9ca3af;
+  }
+}

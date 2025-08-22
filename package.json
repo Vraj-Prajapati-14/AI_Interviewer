@@ -1,0 +1,57 @@
+{
+  "name": "ai-interviewer",
+  "version": "1.0.0",
+  "description": "AI-Powered Interview Platform with Video Calls, Question Bank Management, and Advanced Analytics",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "cd client && npm start",
+    "dev:server": "cd server && npm run dev",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "test": "npm run test:client && npm run test:server",
+    "test:client": "cd client && npm test",
+    "test:server": "cd server && npm test",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install",
+    "setup": "npm run install:all && npm run setup:db",
+    "setup:db": "cd server && npm run db:setup",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "lint": "npm run lint:client && npm run lint:server",
+    "lint:client": "cd client && npm run lint",
+    "lint:server": "cd server && npm run lint",
+    "format": "npm run format:client && npm run format:server",
+    "format:client": "cd client && npm run format",
+    "format:server": "cd server && npm run format"
+  },
+  "keywords": [
+    "ai",
+    "interview",
+    "video-call",
+    "question-bank",
+    "recruitment",
+    "hiring",
+    "assessment",
+    "analytics"
+  ],
+  "author": "AI Interviewer Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ai-interviewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/ai-interviewer/issues"
+  },
+  "homepage": "https://github.com/your-org/ai-interviewer#readme"
+}
